@@ -1,66 +1,119 @@
 ---
 layout: layouts/base.njk
+corpo: is-home
 ---
-<section class="hero">
-  <div class="container">
-    <figure class="hero__figure">
-      <img src="/img/banner-posse.jpg" width="1672" height="941"
-           alt="Acadêmicos fundadores da Academia Santarena de Direito, com becas verdes e medalhas, na sessão solene de posse.">
-      <figcaption>Acadêmicos fundadores na sessão solene de posse, Santarém, 21 de agosto de 2026.</figcaption>
-    </figure>
-  </div>
-</section>
+{# ===== Capa ===== #}
+<section class="capa" aria-labelledby="capa-titulo">
+  <figure class="capa__arte">
+    <img src="/img/banner-posse.jpg" width="1672" height="941" fetchpriority="high"
+         alt="Acadêmicos fundadores da Academia Santarena de Direito, com becas verdes e medalhas, na sessão solene de posse.">
+    <figcaption>Acadêmicos fundadores na sessão solene de posse · Santarém, 21 de agosto de 2026</figcaption>
+  </figure>
 
-<section class="statement">
-  <div class="container statement__grid">
-    <div>
-      <p class="statement__text">{{ site.descricao }}</p>
-      <p class="statement__motto"><em>{{ site.lema }}</em>, “que floresça para a Justiça”.</p>
+  <div class="container capa__texto">
+    <div class="capa__chamada">
+      <p class="capa__eyebrow">{{ site.local }}</p>
+      <h1 id="capa-titulo">Cultivar o Direito a partir da&nbsp;Amazônia.</h1>
+      <p class="capa__lead">{{ site.descricao }}</p>
+      <p class="capa__acoes">
+        <a class="btn btn--gold" href="/academia/">Conheça a Academia</a>
+        <a class="btn btn--light" href="/patronos/">Os {{ patronos.lista.length }} patronos</a>
+      </p>
     </div>
-    <dl class="facts">
-      <div><dt>Fundação</dt><dd>17 ago. 2026</dd></div>
+    <blockquote class="capa__lema">
+      <p lang="la">{{ site.lema }}</p>
+      <footer>“Que floresça para a Justiça”, lema da Academia</footer>
+    </blockquote>
+  </div>
+
+  <div class="container">
+    <dl class="numeros">
       <div><dt>Acadêmicos fundadores</dt><dd>{{ cadeiras.cadeiras.length }}</dd></div>
       <div><dt>Cadeiras no Estatuto</dt><dd>{{ site.cadeirasEstatuto }}</dd></div>
-      <div><dt>Sede</dt><dd>UNAMA, Santarém</dd></div>
+      <div><dt>Patronos perpétuos</dt><dd>{{ patronos.lista.length }}</dd></div>
+      <div><dt>Ano de fundação</dt><dd>2026</dd></div>
     </dl>
   </div>
 </section>
 
-{% set noticias = collections.noticias %}
+{# ===== Notícias ===== #}
 <section class="block">
   <div class="container">
     <header class="block__head">
-      <h2>Notícias</h2>
+      <div>
+        <p class="eyebrow">Acontece na Academia</p>
+        <h2>Notícias</h2>
+      </div>
       <a href="/noticias/" class="more">Todas as notícias</a>
     </header>
-    <div class="lead">
-      {% set destaque = noticias[0] %}
-      {% if destaque %}
-      <article class="lead__main">
-        {% if destaque.data.imagem %}<a href="{{ destaque.url }}" tabindex="-1" aria-hidden="true"><img src="{{ destaque.data.imagem }}" alt=""></a>{% endif %}
-        <p class="kicker">{{ destaque.data.categoria }}</p>
-        <h3><a href="{{ destaque.url }}">{{ destaque.data.title }}</a></h3>
-        <p>{{ destaque.data.descricao or (destaque.content | resumo) }}</p>
-        <time datetime="{{ destaque.date | dataISO }}">{{ destaque.date | dataBR }}</time>
-      </article>
-      {% endif %}
-      <ul class="headlines">
-        {% for item in noticias.slice(1, 6) %}
-        <li>
+    <div class="destaques">
+      {% for item in collections.noticias | limite(3) %}
+      <article class="destaque{% if loop.first %} destaque--principal{% endif %}">
+        <a href="{{ item.url }}" class="destaque__img" tabindex="-1" aria-hidden="true">
+          {% if item.data.imagem %}
+          <img src="{{ item.data.imagem }}" alt="" loading="lazy">
+          {% else %}
+          <span class="selo"><img src="/img/emblema.webp" alt="" loading="lazy"></span>
+          {% endif %}
+        </a>
+        <div class="destaque__corpo">
           <p class="kicker">{{ item.data.categoria }}</p>
-          <a href="{{ item.url }}">{{ item.data.title }}</a>
+          <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+          <p class="destaque__resumo">{{ item.data.descricao or (item.content | resumo) }}</p>
           <time datetime="{{ item.date | dataISO }}">{{ item.date | dataBR }}</time>
-        </li>
-        {% endfor %}
-      </ul>
+        </div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
 
+{# ===== Memória jurídica ===== #}
+<section class="memoria" aria-labelledby="memoria-titulo">
+  <img class="memoria__fundo" src="/img/historia-do-direito/santarem-biard-1862.webp" alt="" loading="lazy">
+  <div class="container memoria__grid">
+    <div class="memoria__texto">
+      <p class="eyebrow eyebrow--gold">Memória jurídica do Tapajós</p>
+      <h2 id="memoria-titulo">Onde se fazia justiça em Santarém</h2>
+      <p>Do projeto de comarca de 1826 ao Salão do Júri dos anos 1930, manuscritos, autos e fotografias
+        contam como o Direito se exerceu e se disputou no Baixo Amazonas.</p>
+      <p class="capa__acoes">
+        <a class="btn btn--gold" href="/galeria-historica/">Visitar a galeria histórica</a>
+        <a class="btn btn--light" href="/artigos/onde-se-fazia-justica-em-santarem/">Ler o artigo</a>
+      </p>
+    </div>
+    <ul class="memoria__pecas">
+      <li>
+        <a href="/artigos/o-juri-os-cartorios-e-os-autos-de-santarem/">
+          <img src="/img/comarca/juri-anos-1930.webp" alt="" loading="lazy">
+          <span>O Tribunal do Júri na década de 1930</span>
+        </a>
+      </li>
+      <li>
+        <a href="/galeria-historica/">
+          <img src="/img/historia-do-direito/porto-1948.webp" alt="" loading="lazy">
+          <span>Santarém no álbum do centenário, 1948</span>
+        </a>
+      </li>
+      <li>
+        <a href="/galeria-historica/">
+          <img src="/img/comarca/fachada-antigo-juri.webp" alt="" loading="lazy">
+          <span>A fachada do antigo Salão do Júri</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <p class="container memoria__credito">Ao fundo: Santarém vista do rio, gravura atribuída a Auguste François Biard, 1862 (Biblioteca Brasiliana Guita e José Mindlin, USP).</p>
+</section>
+
+{# ===== Artigos ===== #}
 <section class="block">
   <div class="container">
     <header class="block__head">
-      <h2>Artigos</h2>
+      <div>
+        <p class="eyebrow">Produção dos acadêmicos</p>
+        <h2>Artigos</h2>
+      </div>
       <a href="/artigos/" class="more">Todos os artigos</a>
     </header>
     <div class="entries">
@@ -69,11 +122,40 @@ layout: layouts/base.njk
   </div>
 </section>
 
+{# ===== Patronos ===== #}
+<section class="block block--dark">
+  <div class="container">
+    <header class="block__head">
+      <div>
+        <p class="eyebrow eyebrow--gold">Cadeiras e patronos</p>
+        <h2>Nomes que marcaram a história jurídica do Tapajós</h2>
+      </div>
+      <a href="/patronos/" class="more">Conheça os {{ patronos.lista.length }} patronos</a>
+    </header>
+    <p class="block__intro">Cada cadeira da Academia homenageia, perpetuamente, uma personalidade da vida jurídica e cultural da região.</p>
+    <ul class="portraits portraits--home">
+      {% for p in patronos.lista | selectattr("foto") | limite(12) %}
+      <li>
+        <a href="/patronos/{{ p.nome | slugify }}/">
+          <span class="portraits__frame"><img src="{{ p.foto }}" alt="" loading="lazy"></span>
+          <span class="portraits__n">Cadeira {{ p.numero }}</span>
+          <span class="portraits__name">{{ p.conhecidoComo or p.nome }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ===== Agenda e blog ===== #}
 <section class="block">
   <div class="container two-col">
     <div>
       <header class="block__head">
-        <h2>Agenda</h2>
+        <div>
+          <p class="eyebrow">Sessões e eventos</p>
+          <h2>Agenda</h2>
+        </div>
         <a href="/agenda/" class="more">Agenda completa</a>
       </header>
       {% set proximos = collections.eventos | futuros %}
@@ -87,10 +169,21 @@ layout: layouts/base.njk
         </li>
         {% endfor %}
       </ul>
+      <aside class="convite">
+        <img src="/img/emblema.webp" alt="" loading="lazy">
+        <div>
+          <p class="convite__titulo">{{ cadeiras.cadeiras.length }} de {{ site.cadeirasEstatuto }} cadeiras ocupadas</p>
+          <p>As vagas restantes serão preenchidas por eleição, entre profissionais do Direito com pelo menos dez anos de carreira.</p>
+          <a href="/cadeiras/" class="more">Ver as cadeiras</a>
+        </div>
+      </aside>
     </div>
     <div>
       <header class="block__head">
-        <h2>Blog</h2>
+        <div>
+          <p class="eyebrow">Crônicas e memórias</p>
+          <h2>Blog</h2>
+        </div>
         <a href="/blog/" class="more">Ir para o blog</a>
       </header>
       <ul class="headlines headlines--compact">
@@ -102,26 +195,5 @@ layout: layouts/base.njk
         {% endfor %}
       </ul>
     </div>
-  </div>
-</section>
-
-<section class="block block--alt">
-  <div class="container">
-    <header class="block__head">
-      <h2>Patronos</h2>
-      <a href="/patronos/" class="more">Conheça os 33 patronos</a>
-    </header>
-    <p class="block__intro">Cada cadeira da Academia homenageia, perpetuamente, um nome que marcou a história jurídica e cultural do Tapajós.</p>
-    <ul class="portraits">
-      {% for p in patronos.lista %}{% if p.foto %}
-      <li>
-        <a href="/patronos/{{ p.nome | slugify }}/">
-          <img src="{{ p.foto }}" alt="" loading="lazy">
-          <span class="portraits__n">Cadeira {{ p.numero }}</span>
-          <span class="portraits__name">{{ p.conhecidoComo or p.nome }}</span>
-        </a>
-      </li>
-      {% endif %}{% endfor %}
-    </ul>
   </div>
 </section>

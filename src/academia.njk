@@ -1,5 +1,7 @@
 ---
 layout: layouts/pagina.njk
+capa: /img/banner-posse.jpg
+capaPosicao: "70% 40%"
 title: A Academia
 secao: Institucional
 descricao: Uma casa dedicada à cultura jurídica de Santarém e do Baixo Amazonas.
@@ -10,8 +12,12 @@ permalink: /academia/
     <div>
       <p class="eyebrow">Quem somos</p>
       <h2>Cultivar o Direito a partir da Amazônia.</h2>
+      <figure class="emblema-grande">
+        <img src="/img/emblema.webp" width="210" height="210" alt="Emblema da Academia Santarena de Direito: balança da Justiça sobre o rio Tapajós, entre ramos de louro, com a divisa Ad Justitiam Floreat.">
+        <figcaption><em lang="la">{{ site.lema }}</em>: “que floresça para a Justiça”.</figcaption>
+      </figure>
     </div>
-    <div class="prose">
+    <div class="prose prose--capitular">
       <!-- EDITAR: texto institucional; ajuste conforme o Estatuto -->
       <p>
         A Academia Santarena de Direito (ASD) foi fundada em 17 de agosto de 2026 e instalada em
@@ -70,10 +76,10 @@ permalink: /academia/
   <div class="container split">
     <div>
       <p class="eyebrow">Hino da Academia</p>
-      <h2>Música e letra de {{ institucional.hino.autor }}.</h2>
+      <h2>Música e letra de {{ institucional.hino.autor }}</h2>
       <p class="muted">{{ institucional.hino.detalhe }}</p>
     </div>
-    <div class="prose">
+    <div class="prose hino">
       <p>{{ institucional.hino.estreia }}</p>
       {% if institucional.hino.letra %}
       <div class="hymn">{{ institucional.hino.letra | safe }}</div>

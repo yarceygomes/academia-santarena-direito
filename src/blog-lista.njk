@@ -1,5 +1,7 @@
 ---
 layout: layouts/pagina.njk
+capa: /img/historia-do-direito/santarem-biard-1862.webp
+capaPosicao: "center 60%"
 title: Blog
 secao: Publicações
 descricao: Crônicas, memórias, artigos e reflexões, incluindo a revista virtual do presidente José Ronaldo Dias Campos.
@@ -18,7 +20,8 @@ permalink: "/blog/{% if pagination.pageNumber > 0 %}pagina/{{ pagination.pageNum
       <a href="/busca/" class="more">Buscar por tema ou palavra</a>
     </div>
 
-    <div class="entries">
+    {% set semSelo = true %}
+    <div class="entries entries--texto">
       {% for item in itens %}{% include "cartao.njk" %}{% endfor %}
     </div>
 

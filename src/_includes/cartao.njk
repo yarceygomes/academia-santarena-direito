@@ -4,6 +4,10 @@
   <a href="{{ item.url }}" class="entry__img" tabindex="-1" aria-hidden="true">
     <img src="{{ item.data.imagem }}" alt="" loading="lazy">
   </a>
+  {% elif not semSelo %}
+  <a href="{{ item.url }}" class="entry__img entry__img--selo" tabindex="-1" aria-hidden="true">
+    <span class="selo"><img src="/img/emblema.webp" alt="" loading="lazy"></span>
+  </a>
   {% endif %}
   <div class="entry__body">
     <p class="entry__meta">

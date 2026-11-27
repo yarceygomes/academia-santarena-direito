@@ -157,3 +157,20 @@ document.querySelectorAll(".post__body div, .post__body p").forEach((el) => {
 // ===== Ano no rodapé =====
 const ano = document.getElementById("year");
 if (ano) ano.textContent = new Date().getFullYear();
+
+// ===== Barra de progresso da leitura =====
+const progresso = document.querySelector(".progresso");
+const corpoTexto = document.querySelector(".post__body");
+if (progresso && corpoTexto) {
+  let pendente = false;
+  const medir = () => {
+    pendente = false;
+    const r = corpoTexto.getBoundingClientRect();
+    const total = r.height - innerHeight * 0.6;
+    const lido = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    progresso.style.setProperty("--lido", lido.toFixed(4));
+  };
+  addEventListener("scroll", () => { if (!pendente) { pendente = true; requestAnimationFrame(medir); } }, { passive: true });
+  addEventListener("resize", medir);
+  medir();
+}

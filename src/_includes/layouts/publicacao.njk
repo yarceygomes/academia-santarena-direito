@@ -1,7 +1,8 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="post">
+<div class="progresso" aria-hidden="true"></div>
+<article class="post{% if not importado and secao != 'Agenda' %} post--capitular{% endif %}">
   <header class="post__head">
     <div class="container container--narrow">
       <a href="{{ secaoUrl }}" class="post__back">← {{ secao }}</a>
@@ -21,6 +22,7 @@ layout: layouts/base.njk
   {% if imagem and not importado %}
   <figure class="post__cover container container--wide">
     <img src="{{ imagem }}" alt="{{ imagemDescricao or '' }}">
+    {% if imagemDescricao %}<figcaption>{{ imagemDescricao }}</figcaption>{% endif %}
   </figure>
   {% endif %}
 
